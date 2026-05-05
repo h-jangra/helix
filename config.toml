@@ -1,0 +1,86 @@
+theme            = "onedark"
+
+[editor]
+line-number      = "relative"
+auto-save         = true
+auto-format       = true
+bufferline        = "multiple"
+cursorline        = true
+idle-timeout      = 400
+completion-replace = true
+color-modes = true
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.file-picker]
+hidden        = false
+git-ignore    = true
+git-exclude   = true
+follow-symlinks = true
+
+[editor.lsp]
+display-messages     = true
+display-inlay-hints  = true
+snippets             = true
+
+[editor.indent-guides]
+render     = true
+character  = "╎"
+
+[editor.statusline]
+left = [
+  "mode",
+  "spinner",
+  "spacer",
+  "file-name",
+  "read-only-indicator",
+  "file-modification-indicator",
+  "spacer",
+  "version-control",
+]
+center = []
+right = [
+  "diagnostics",
+  "spacer",
+  # "file-type",
+  # "file-encoding",
+  # "file-line-ending",
+  "spacer",
+  "total-line-numbers",
+  "spacer",
+  "position",
+  "selections",
+]
+separator = "│"
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"
+
+[editor.whitespace.render]
+tab       = "all"
+newline   = "none"
+
+[keys.normal]
+C-s    = ":w"
+"C-/"    = "toggle_comments"
+space.o    = ":config-open"
+space.r    = ":config-reload"
+space.f  = "file_picker"
+space.b  = "buffer_picker"
+space.s  = "symbol_picker"
+space.w  = ":buffer-close"
+space.d  = "diagnostics_picker"
+D = ["extend_to_line_end", "delete_selection"]
+A-k = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
+A-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
+"tab" = "goto_next_buffer"
+"S-tab" = "goto_previous_buffer"
+
+[keys.insert]
+"C-s"    = ":w"
+j.k      = "normal_mode"
+A-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
+A-k = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
