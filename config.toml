@@ -1,86 +1,123 @@
-theme            = "onedark"
+theme                          = "onedark"
 
 [editor]
-line-number      = "relative"
-auto-save         = true
-auto-format       = true
-bufferline        = "multiple"
-cursorline        = true
-idle-timeout      = 400
-completion-replace = true
-color-modes = true
+line-number                    = "relative"
+mouse                          = true
+middle-click-paste             = true
+scroll-lines                   = 3
+shell                          = ["bash", "-c"]
+
+auto-save                      = true
+auto-format                    = true
+bufferline                     = "multiple"
+
+cursorline                     = true
+color-modes                    = true
+true-color                     = true
+
+idle-timeout                   = 250
+completion-timeout             = 5
+completion-replace             = true
+
+popup-border                   = "all"
+
+end-of-line-diagnostics        = "hint"
+inline-diagnostics.cursor-line = "warning"
+
+text-width                     = 100
+# rulers                       = [80, 100]
+
+default-yank-register          = "+"
+trim-final-newlines            = true
+trim-trailing-whitespace       = true
 
 [editor.cursor-shape]
-insert = "bar"
-normal = "block"
-select = "underline"
+insert                         = "bar"
+normal                         = "block"
+select                         = "underline"
+
+[editor.auto-pairs]
+"("                            = ")"
+"{"                            = "}"
+"["                            = "]"
+"\""                           = "\""
+"'"                            = "'"
+"`"                            = "`"
 
 [editor.file-picker]
-hidden        = false
-git-ignore    = true
-git-exclude   = true
-follow-symlinks = true
+hidden                         = false
+git-ignore                     = true
+git-global                     = true
+git-exclude                    = true
+follow-symlinks                = true
+
+[editor.search]
+smart-case                     = true
+wrap-around                    = true
 
 [editor.lsp]
-display-messages     = true
-display-inlay-hints  = true
-snippets             = true
+display-messages               = true
+display-inlay-hints            = true
+display-signature-help-docs    = true
+snippets                       = true
 
 [editor.indent-guides]
-render     = true
-character  = "╎"
+render                         = true
+character                      = "╎"
+skip-levels                    = 1
 
-[editor.statusline]
-left = [
-  "mode",
-  "spinner",
-  "spacer",
-  "file-name",
-  "read-only-indicator",
-  "file-modification-indicator",
-  "spacer",
-  "version-control",
-]
-center = []
-right = [
-  "diagnostics",
-  "spacer",
-  # "file-type",
-  # "file-encoding",
-  # "file-line-ending",
-  "spacer",
-  "total-line-numbers",
-  "spacer",
-  "position",
-  "selections",
-]
-separator = "│"
-mode.normal = "NORMAL"
-mode.insert = "INSERT"
-mode.select = "SELECT"
+[editor.soft-wrap]
+enable                         = false
 
 [editor.whitespace.render]
-tab       = "all"
-newline   = "none"
+tab                            = "all"
+newline                        = "none"
+space                          = "none"
+
+[editor.statusline]
+left                           = ["mode", "spinner", "version-control", "file-name", "read-only-indicator", "file-modification-indicator"]
+right                          = ["diagnostics", "selections", "position", "total-line-numbers"]
+separator                      = "│"
+
+mode.normal                    = "N"
+mode.insert                    = "I"
+mode.select                    = "S"
 
 [keys.normal]
-C-s    = ":w"
-"C-/"    = "toggle_comments"
-space.o    = ":config-open"
-space.r    = ":config-reload"
-space.f  = "file_picker"
-space.b  = "buffer_picker"
-space.s  = "symbol_picker"
-space.w  = ":buffer-close"
-space.d  = "diagnostics_picker"
-D = ["extend_to_line_end", "delete_selection"]
-A-k = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
-A-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
-"tab" = "goto_next_buffer"
-"S-tab" = "goto_previous_buffer"
+space.n                        = ":new"
+p                              = "replace_selections_with_clipboard"
+esc                            = ["collapse_selection", "keep_primary_selection"]
+
+C-s                            = ":w"
+# C-q                          = ":q"
+C-e                            = ":config-reload"
+
+space.q                        = ":quit"
+space.w                        = ":write"
+space.x                        = ":buffer-close!"
+space.o                        = ":config-open"
+
+C-c                            = ["save_selection", "select_all", "yank_main_selection_to_clipboard", "jump_backward"]
+tab                            = "goto_next_buffer"
+S-tab                          = "goto_previous_buffer"
+
+A-j                            = ["extend_to_line_bounds", "delete_selection", "paste_after"]
+A-k                            = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
+
+D                              = ["extend_to_line_end", "delete_selection"]
+X                              = "extend_line_above"
+g.c                            = "toggle_comments"
 
 [keys.insert]
-"C-s"    = ":w"
-j.k      = "normal_mode"
-A-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
-A-k = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
+C-s                            = ":w"
+j.k                            = "normal_mode"
+C-space                        = "completion"
+A-j                            = ["extend_to_line_bounds", "delete_selection", "paste_after"]
+A-k                            = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
+
+[keys.select]
+p                              = "replace_selections_with_clipboard"
+P                              = "paste_clipboard_before"
+
+tab                            = "goto_next_buffer"
+S-tab                          = "goto_previous_buffer"
